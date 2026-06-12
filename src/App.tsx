@@ -1,8 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { AlertProvider, useAlert } from './context/AlertsContext';
+import Alerts from './components/Alerts';
 import logo from './logo.svg';
 import './App.css';
 
-function App() {
+function AppContent() {
+  const { showAlert } = useAlert();
+
+  useEffect(() => {
+    showAlert('Profile saved successfully!', 'success');
+  }, [showAlert]);
+
   return (
     <div className="App">
       <header className="App-header">
@@ -20,6 +28,15 @@ function App() {
         </a>
       </header>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AlertProvider>
+      <Alerts />
+      <AppContent />
+    </AlertProvider>
   );
 }
 
